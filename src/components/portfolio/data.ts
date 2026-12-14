@@ -238,8 +238,6 @@ export const TEAM = [
     { name: "Juan Pablo Ríos", role: "Arquitectura y gobierno de proyectos", image: "/Pablo.jpeg" },
     { name: "Manuel Marín", role: "Pauta y copywriting", image: "/Manuel-Marin.jpeg" },
     { name: "Santiago Gallo", role: "Video y contenido", image: "/Santiago-Gallo.jpeg" },
-    { name: "Dariana Pineda", role: "Comunidad y diseño", image: "/Dariana-Pineda.jpeg" },
-    { name: "Ricardo Londoño", role: "Diseño y edición", image: "/Ricardo-londono.jpg" },
 ];
 
 /** How one client's system connects: what attracts customers (marketing) feeds what serves them (development). */
