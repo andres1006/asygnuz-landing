@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, MotionConfig, useScroll, useTransform } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useLeadModal } from "@/context/LeadModalContext";
 import Intro from "./Intro";
 import LogoTicker from "./LogoTicker";
@@ -14,7 +14,6 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function PortfolioLanding() {
     const [ready, setReady] = useState(false);
-    const [heroInView, setHeroInView] = useState(true);
     const finishIntro = useCallback(() => setReady(true), []);
 
     return (
@@ -24,9 +23,9 @@ export default function PortfolioLanding() {
                 <a href="#contenido" className={s.skip}>
                     Saltar al contenido
                 </a>
-                <SiteNav onDark={heroInView} ready={ready} />
+                <SiteNav ready={ready} />
                 <main id="contenido">
-                    <Hero ready={ready} onVisibilityChange={setHeroInView} />
+                    <Hero ready={ready} />
                     <LogoTicker />
                     <WorkGrid />
                     <Capabilities />
@@ -41,12 +40,12 @@ export default function PortfolioLanding() {
     );
 }
 
-function SiteNav({ onDark, ready }: { onDark: boolean; ready: boolean }) {
+function SiteNav({ ready }: { ready: boolean }) {
     const { openModal } = useLeadModal();
 
     return (
         <motion.header
-            className={`${s.nav} ${onDark ? s.navDark : s.navLight}`}
+            className={`${s.nav} ${s.navLight}`}
             initial={{ opacity: 0, y: -12 }}
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -12 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.15 }}
@@ -59,7 +58,6 @@ function SiteNav({ onDark, ready }: { onDark: boolean; ready: boolean }) {
                         width={112}
                         height={38}
                         priority
-                        className={onDark ? s.logoWhite : undefined}
                     />
                 </a>
                 <ul className={s.navLinks}>
@@ -75,7 +73,7 @@ function SiteNav({ onDark, ready }: { onDark: boolean; ready: boolean }) {
                     <li>
                         <button
                             type="button"
-                            className={`${s.btnPrimary} ${s.navCta} ${onDark ? s.btnInverse : ""}`}
+                            className={`${s.btnPrimary} ${s.navCta}`}
                             onClick={openModal}
                         >
                             Agenda un diagnóstico
@@ -87,7 +85,7 @@ function SiteNav({ onDark, ready }: { onDark: boolean; ready: boolean }) {
     );
 }
 
-function Hero({ ready, onVisibilityChange }: { ready: boolean; onVisibilityChange: (v: boolean) => void }) {
+function Hero({ ready }: { ready: boolean }) {
     const { openModal } = useLeadModal();
     const ref = useRef<HTMLElement>(null);
     const lines = ["Software y marketing,", "construidos en", "la misma casa."];
@@ -95,17 +93,6 @@ function Hero({ ready, onVisibilityChange }: { ready: boolean; onVisibilityChang
     const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
     const markY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
     const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
-
-    // Nav switches to its light style once the dark hero has scrolled away.
-    useEffect(() => {
-        const el = ref.current;
-        if (!el) return;
-        const io = new IntersectionObserver(([entry]) => onVisibilityChange(entry.isIntersecting), {
-            rootMargin: "-64px 0px 0px 0px",
-        });
-        io.observe(el);
-        return () => io.disconnect();
-    }, [onVisibilityChange]);
 
     // Soft light that follows the pointer across the hero.
     const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
@@ -151,10 +138,10 @@ function Hero({ ready, onVisibilityChange }: { ready: boolean; onVisibilityChang
                         contenido y pauta. Un solo equipo responde por las dos cosas.
                     </p>
                     <div className={s.heroActions}>
-                        <button type="button" className={`${s.btnPrimary} ${s.btnInverse}`} onClick={openModal}>
+                        <button type="button" className={s.btnPrimary} onClick={openModal}>
                             Agenda un diagnóstico
                         </button>
-                        <a href="#trabajo" className={`${s.btnQuiet} ${s.btnQuietDark}`}>
+                        <a href="#trabajo" className={s.btnQuiet}>
                             Ver el trabajo
                         </a>
                     </div>

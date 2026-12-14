@@ -28,7 +28,7 @@ export const DISCIPLINE_LABEL: Record<Discipline, string> = {
 export const CLIENTS: Client[] = [
     {
         slug: "claudia-uribe",
-        tint: "#1a2f57",
+        tint: "#ffffff",
         name: "Claudia Uribe",
         sector: "Educación financiera",
         disciplines: ["desarrollo", "marketing"],
@@ -40,10 +40,11 @@ export const CLIENTS: Client[] = [
             "Landing de captación con automatizaciones de seguimiento",
             "Estrategia y pauta de marketing digital, medida con UTM",
         ],
+        logo: { src: "/clientes/claudia-uribe.png", width: 566, height: 96, surface: "light" },
     },
     {
         slug: "lumia",
-        tint: "#0f2044",
+        tint: "#ffffff",
         name: "Lumia Odontología",
         sector: "Salud dental",
         disciplines: ["desarrollo", "marketing"],
@@ -60,7 +61,7 @@ export const CLIENTS: Client[] = [
     },
     {
         slug: "one-star",
-        tint: "#e0e0e0",
+        tint: "#ffffff",
         name: "One Star",
         sector: "Calzado y moda urbana",
         disciplines: ["desarrollo", "marketing"],
@@ -75,7 +76,7 @@ export const CLIENTS: Client[] = [
     },
     {
         slug: "cafe-quindio",
-        tint: "#eaf7f6",
+        tint: "#ffffff",
         name: "Café Quindío",
         sector: "Café y consumo masivo",
         disciplines: ["desarrollo"],
@@ -103,7 +104,7 @@ export const CLIENTS: Client[] = [
     },
     {
         slug: "asygnuz",
-        tint: "#f3f5f9",
+        tint: "#ffffff",
         name: "Asygnuz",
         sector: "Nuestra propia casa",
         disciplines: ["desarrollo", "marketing"],

@@ -84,7 +84,7 @@
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: var(--ink-deep);
+    background: var(--paper);
     display: grid;
     place-items: center;
     align-content: center;
@@ -94,7 +94,7 @@
 .introLogo {
     width: min(360px, 64vw);
     aspect-ratio: 2487 / 839;
-    background: #fff;
+    background: var(--ink);
     -webkit-mask: var(--logo) center / contain no-repeat;
     mask: var(--logo) center / contain no-repeat;
 }
@@ -260,16 +260,18 @@
     align-items: center;
     padding: 120px 0 96px;
     background:
-        radial-gradient(1200px 600px at 85% 110%, rgba(0, 184, 219, 0.18), transparent 60%),
-        linear-gradient(180deg, var(--ink-deep) 0%, var(--night) 100%);
-    color: #fff;
+        radial-gradient(1100px 560px at 90% 105%, rgba(0, 184, 219, 0.12), transparent 60%),
+        radial-gradient(700px 420px at 0% 0%, rgba(26, 47, 87, 0.05), transparent 60%),
+        var(--paper);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
 }
 
 .heroGlow {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(420px circle at var(--mx) var(--my), rgba(0, 184, 219, 0.16), transparent 70%);
+    background: radial-gradient(420px circle at var(--mx) var(--my), rgba(0, 184, 219, 0.10), transparent 70%);
     pointer-events: none;
 }
 
@@ -290,11 +292,11 @@
     mask: var(--logo) center / contain no-repeat;
     background: linear-gradient(
         100deg,
-        rgba(255, 255, 255, 0.07) 0%,
-        rgba(255, 255, 255, 0.07) 38%,
-        rgba(0, 184, 219, 0.55) 50%,
-        rgba(255, 255, 255, 0.07) 62%,
-        rgba(255, 255, 255, 0.07) 100%
+        rgba(26, 47, 87, 0.06) 0%,
+        rgba(26, 47, 87, 0.06) 38%,
+        rgba(0, 184, 219, 0.45) 50%,
+        rgba(26, 47, 87, 0.06) 62%,
+        rgba(26, 47, 87, 0.06) 100%
     );
     background-size: 260% 100%;
     animation: sheen 7s var(--ease) infinite;
@@ -315,7 +317,7 @@
 }
 
 .page .heroTitle {
-    color: #fff;
+    color: var(--ink);
     font-size: clamp(46px, 7.6vw, 108px);
     line-height: 1;
     max-width: 13ch;
@@ -336,7 +338,7 @@
     max-width: 560px;
     font-size: clamp(18px, 1.6vw, 21px);
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.74);
+    color: var(--slate);
 }
 
 .heroActions {
@@ -386,6 +388,7 @@
     height: 104px;
     border-radius: 18px;
     border: 1px solid var(--line);
+    box-shadow: 0 6px 18px -14px rgba(15, 32, 68, 0.35);
     display: grid;
     place-items: center;
     padding: 20px 28px;
@@ -403,7 +406,7 @@
     font-family: var(--display);
     font-size: 24px;
     line-height: 1;
-    color: #fff;
+    color: var(--ink);
     white-space: nowrap;
 }
 
@@ -532,7 +535,7 @@
     display: grid;
     place-items: center;
     padding: 32px 40px;
-    border-bottom: 1px solid rgba(26, 47, 87, 0.06);
+    border-bottom: 1px solid var(--line);
 }
 
 .brandLogo {
@@ -553,7 +556,7 @@
     font-family: var(--display);
     font-size: clamp(28px, 2.6vw, 36px);
     line-height: 1;
-    color: #fff;
+    color: var(--ink);
     text-align: center;
     transition: transform 0.5s var(--ease);
 }
