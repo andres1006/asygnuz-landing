@@ -1321,13 +1321,13 @@
 
 /* ---------- Team ---------- */
 
-/* Fills the row whatever the team size: 4 people get wide portraits, 6 get narrower ones. */
+/* Portraits keep a steady size whatever the team size; a small team sits left instead of stretching. */
 .team {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 24px;
 }
 
