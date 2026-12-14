@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import LeadModal from "@/components/LeadModal";
 import { LeadModalProvider } from "@/context/LeadModalContext";
 import { Toaster } from "@/components/ui/sonner";
@@ -8,23 +8,70 @@ import { cn } from "@/lib/utils";
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
+const SITE_URL = "https://www.asygnuz.com";
+const TITLE = "Asygnuz | Software y marketing impulsados por IA";
+const DESCRIPTION =
+  "Un equipo impulsado por IA: construimos apps, tiendas virtuales, POS y sistemas de gestión, y los llenamos de clientes con contenido y pauta, más rápido que una agencia tradicional.";
+const SHARE_DESCRIPTION =
+  "Apps, tiendas, sistemas de gestión, contenido y pauta, hechos por un equipo impulsado por IA. Clientes: Claudia Uribe, Lumia, One Star, Café Quindío y Eficacia.";
+
 export const metadata: Metadata = {
-  title: "Asygnuz | Software y marketing impulsados por IA",
-  description:
-    "Un equipo impulsado por IA: construimos apps, tiendas virtuales, POS y sistemas de gestión, y los llenamos de clientes con contenido y pauta, más rápido que una agencia tradicional. Clientes: Claudia Uribe, Lumia Odontología, One Star, Café Quindío y Eficacia.",
-  keywords: [
-    "Growth Engineering B2B",
-    "Desarrollo de software y growth",
-    "Ingeniería aplicada a las ventas",
-    "automatización",
-    "CRM",
-  ],
-  openGraph: {
-    title: "Asygnuz | Software y marketing impulsados por IA",
-    description:
-      "Apps, tiendas, sistemas de gestión, contenido y pauta, hechos por un equipo impulsado por IA.",
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s | Asygnuz",
   },
+  description: DESCRIPTION,
+  applicationName: "Asygnuz",
+  keywords: [
+    "agencia de desarrollo de software con IA",
+    "desarrollo de software Colombia",
+    "marketing digital con IA",
+    "desarrollo de apps a la medida",
+    "tiendas virtuales",
+    "sistema POS",
+    "sistemas de gestión",
+    "automatizaciones n8n",
+    "producción de contenido y video",
+    "pauta en Meta y Google",
+  ],
+  authors: [{ name: "Asygnuz Ingeniería", url: SITE_URL }],
+  creator: "Asygnuz Ingeniería",
+  publisher: "Asygnuz Ingeniería",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Asygnuz",
+    locale: "es_CO",
+    title: TITLE,
+    description: SHARE_DESCRIPTION,
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Asygnuz: software y marketing impulsados por IA, a otra velocidad.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: SHARE_DESCRIPTION,
+    images: ["/og.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  formatDetection: { telephone: false, email: false, address: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fbfbfd",
 };
 
 export default function RootLayout({
@@ -37,42 +84,61 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         "name": "Asygnuz",
-        "url": "https://asygnuz.com",
-        "logo": "https://asygnuz.com/logos/AsygnuzLogo1-010.png",
-        "description": "Infraestructura de Growth Engineering integrando Software, IA y MarTech.",
-        "slogan": "Ingeniería aplicada a las ventas"
+        "legalName": "Asygnuz Ingeniería",
+        "url": SITE_URL,
+        "logo": `${SITE_URL}/logos/AsygnuzLogo1-010.png`,
+        "image": `${SITE_URL}/og.jpg`,
+        "description": DESCRIPTION,
+        "slogan": "Software y marketing impulsados por IA, a otra velocidad.",
+        "areaServed": "CO",
+        "knowsAbout": [
+          "Desarrollo de software",
+          "Inteligencia artificial",
+          "Marketing digital",
+          "Automatización",
+          "Producción de video",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        "url": SITE_URL,
+        "name": "Asygnuz",
+        "inLanguage": "es-CO",
+        "publisher": { "@id": `${SITE_URL}/#organization` },
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "¿Qué es el Growth Engineering y por qué supera al marketing tradicional?",
+            "name": "¿Qué hace Asygnuz?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "El Growth Engineering une desarrollo de software de alto rendimiento, IA autónoma y estrategias de adquisición técnicas. Supera al marketing tradicional porque no solo genera tráfico, sino que construye la infraestructura tecnológica necesaria para retener, calificar y convertir clientes de forma escalable."
-            }
+              "text": "Construimos apps, tiendas virtuales, sistemas POS y sistemas de gestión, y los llenamos de clientes con contenido, video y pauta en Meta y Google. Un mismo equipo responde por el software y el marketing.",
+            },
           },
           {
             "@type": "Question",
-            "name": "¿Cómo integra Asygnuz tecnología y ventas en un solo sistema?",
+            "name": "¿Cómo usa Asygnuz la inteligencia artificial?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Construimos arquitecturas web ultrarrápidas (Software Core), implementamos agentes de IA para atención 24/7 (Autonomous AI), y orquestamos campañas de adquisición con tracking avanzado (Growth & MarTech) para crear un embudo unificado."
-            }
+              "text": "Trabajamos con agentes de IA en cada paso: escriben, revisan y prueban código con nuestros ingenieros, asisten la edición de video, color y música, y automatizan el seguimiento de cada lead. Por eso entregamos mucho más rápido que una agencia tradicional.",
+            },
           },
           {
             "@type": "Question",
-            "name": "¿Qué tipo de empresas se benefician de esta infraestructura de crecimiento?",
+            "name": "¿Con qué empresas ha trabajado Asygnuz?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Empresas B2B, Clínicas de Alta Especialidad y Creadores High-Ticket que ya tienen un producto validado pero están perdiendo dinero por culpa de embudos lentos, seguimientos manuales o falta de trazabilidad en su inversión en marketing."
-            }
-          }
-        ]
-      }
-    ]
+              "text": "Claudia Uribe, Lumia Odontología, One Star, Café Quindío y Eficacia, en desarrollo de software, marketing o ambos.",
+            },
+          },
+        ],
+      },
+    ],
   };
 
   return (
