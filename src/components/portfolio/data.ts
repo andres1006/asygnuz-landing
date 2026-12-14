@@ -235,7 +235,6 @@ export const PROCESS = [
 
 export const TEAM = [
     { name: "Andrés Agudelo", role: "Producto, diseño y desarrollo", image: "/Andres.jpeg" },
-    { name: "Juan Pablo Ríos", role: "Arquitectura y gobierno de proyectos", image: "/Pablo.jpeg" },
     { name: "Manuel Marín", role: "Pauta y copywriting", image: "/Manuel-Marin.jpeg" },
     { name: "Santiago Gallo", role: "Video y contenido", image: "/Santiago-Gallo.jpeg" },
 ];
