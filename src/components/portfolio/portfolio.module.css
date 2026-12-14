@@ -499,18 +499,21 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Work cards ---------- */
+/* ---------- Work bento ---------- */
 
-.cards {
+.bento {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 20px;
 }
 
 .card {
+    --span: 4;
+    --accent: #00b8db;
+    grid-column: span var(--span);
     display: flex;
 }
 
@@ -519,50 +522,110 @@
     flex-direction: column;
     width: 100%;
     background: var(--surface);
-    border-radius: 24px;
+    border-radius: 28px;
     overflow: hidden;
-    box-shadow: 0 0 0 1px rgba(26, 47, 87, 0.06), 0 12px 32px -18px rgba(15, 32, 68, 0.28);
-    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    box-shadow: 0 0 0 1px rgba(26, 47, 87, 0.06), 0 14px 36px -20px rgba(15, 32, 68, 0.3);
+    transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 
 .cardInner:hover {
     transform: translateY(-6px);
-    box-shadow: 0 0 0 1px rgba(26, 47, 87, 0.08), 0 28px 48px -24px rgba(15, 32, 68, 0.38);
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
+        0 30px 56px -26px color-mix(in srgb, var(--accent) 45%, rgba(15, 32, 68, 0.4));
 }
 
+.cardWide .cardInner {
+    flex-direction: row;
+}
+
+.cardWide .cardBrand {
+    flex: 0 0 46%;
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+}
+
+.cardWide .cardBody {
+    padding: 34px 34px 36px;
+    justify-content: center;
+}
+
+/* White panel; the brand shows up as a soft halo and a faint dot grid. */
 .cardBrand {
-    aspect-ratio: 16 / 9;
+    position: relative;
+    aspect-ratio: 16 / 10;
+    min-height: 200px;
     display: grid;
     place-items: center;
-    padding: 32px 40px;
+    padding: 40px 44px;
+    background:
+        radial-gradient(60% 70% at 50% 55%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+        radial-gradient(circle, rgba(26, 47, 87, 0.09) 1px, transparent 1.2px) 0 0 / 18px 18px,
+        #fff;
     border-bottom: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.cardBrand::after {
+    content: "";
+    position: absolute;
+    inset: auto -20% -60% -20%;
+    height: 80%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+    opacity: 0;
+    transform: translateY(20%);
+    transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
+}
+
+.cardInner:hover .cardBrand::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cardCount {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 1;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 1px var(--line);
+    color: var(--slate);
 }
 
 .brandLogo {
-    max-width: 72%;
-    max-height: 64%;
+    position: relative;
+    z-index: 1;
+    max-width: 74%;
+    max-height: 62%;
     width: auto;
     height: auto;
     object-fit: contain;
-    transition: transform 0.5s var(--ease);
+    transition: transform 0.6s var(--ease);
 }
 
 .cardInner:hover .brandLogo,
 .cardInner:hover .brandWordmark {
-    transform: scale(1.06);
+    transform: scale(1.07);
 }
 
 .brandWordmark {
+    position: relative;
+    z-index: 1;
     font-family: var(--display);
     font-size: clamp(28px, 2.6vw, 36px);
     line-height: 1;
     color: var(--ink);
     text-align: center;
-    transition: transform 0.5s var(--ease);
+    transition: transform 0.6s var(--ease);
 }
 
 .cardBody {
-    padding: 24px 26px 28px;
+    padding: 26px 28px 30px;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -575,7 +638,7 @@
 }
 
 .cardName {
-    font-size: 28px;
+    font-size: 30px;
     line-height: 1.1;
 }
 
@@ -623,6 +686,15 @@
     gap: 8px;
 }
 
+.cardWide .builtList {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+}
+
+.cardWide .brandLogo {
+    max-width: 60%;
+}
+
 .builtList li {
     display: grid;
     grid-template-columns: 14px 1fr;
@@ -633,83 +705,343 @@
 
 .builtList li::before {
     content: "";
-    width: 6px;
-    height: 6px;
-    margin-top: 7px;
+    width: 7px;
+    height: 7px;
+    margin-top: 6px;
     border-radius: 999px;
+    background: var(--accent);
+}
+
+@media (max-width: 1080px) {
+    .card {
+        grid-column: span 6;
+    }
+    .cardWide {
+        grid-column: span 12;
+    }
+}
+
+@media (max-width: 760px) {
+    .card,
+    .cardWide {
+        grid-column: span 12;
+    }
+    .cardWide .cardInner {
+        flex-direction: column;
+    }
+    .cardWide .cardBrand {
+        flex: none;
+        aspect-ratio: 16 / 10;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .cardWide .builtList {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Services (dark) ---------- */
+
+.services {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.servicesGlow {
+    position: absolute;
+    inset: -20% -10% auto auto;
+    width: 70vw;
+    height: 70vw;
+    max-width: 900px;
+    max-height: 900px;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(0, 184, 219, 0.16), transparent);
+    pointer-events: none;
+}
+
+.flow {
+    margin: 0 0 clamp(56px, 7vw, 88px);
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.flowTrack {
+    position: relative;
+}
+
+.flowLine,
+.flowPulse {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: 22px;
+    height: 2px;
+}
+
+.flowLine {
+    background: linear-gradient(90deg, rgba(0, 184, 219, 0.5), rgba(255, 255, 255, 0.35) 45%, rgba(255, 255, 255, 0.35) 80%, rgba(0, 184, 219, 0.5));
+}
+
+.flowPulse {
+    background: linear-gradient(90deg, transparent, #7fe6f8 45%, #fff 50%, #7fe6f8 55%, transparent);
+    background-size: 22% 100%;
+    background-repeat: no-repeat;
+    animation: pulse 4.5s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(0, 184, 219, 0.9));
+}
+
+@keyframes pulse {
+    from {
+        background-position: -30% 0;
+    }
+    to {
+        background-position: 130% 0;
+    }
+}
+
+.flowNodes {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.flowNode {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.86);
+    text-align: center;
+}
+
+.flowDot {
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    display: block;
+    background: var(--ink-deep);
+    box-shadow: inset 0 0 0 2px currentColor, 0 0 0 6px var(--ink-deep);
+    position: relative;
+}
+
+.flowDot::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 999px;
+    background: currentColor;
+}
+
+.flowMarketing .flowDot {
+    color: var(--signal-bright);
+}
+
+.flowDev .flowDot {
+    color: #9fb4dd;
+}
+
+.flowCaption {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.legendMarketing,
+.legendDev {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.legendMarketing::before,
+.legendDev::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+}
+
+.legendMarketing::before {
     background: var(--signal-bright);
 }
 
-@media (max-width: 980px) {
-    .cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+.legendDev::before {
+    background: #9fb4dd;
 }
 
-@media (max-width: 640px) {
-    .cards {
+@media (max-width: 860px) {
+    .flowLine,
+    .flowPulse {
+        left: 22px;
+        right: auto;
+        top: 4%;
+        bottom: 4%;
+        width: 2px;
+        height: auto;
+    }
+    .flowLine {
+        background: rgba(255, 255, 255, 0.3);
+    }
+    .flowPulse {
+        background: linear-gradient(180deg, transparent, #fff 50%, transparent);
+        background-size: 100% 22%;
+        animation-name: pulseY;
+    }
+    .flowNodes {
         grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .flowNode {
+        grid-template-columns: 46px 1fr;
+        justify-items: start;
+        align-items: center;
+        text-align: left;
     }
 }
 
-/* ---------- Capabilities (dark) ---------- */
-
-.capGrid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(40px, 6vw, 96px);
+@keyframes pulseY {
+    from {
+        background-position: 0 -30%;
+    }
+    to {
+        background-position: 0 130%;
+    }
 }
 
-.capColumn h3 {
-    font-size: clamp(30px, 3.4vw, 44px);
-    line-height: 1.05;
+.servicesBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-bottom: 28px;
 }
 
-.capIntro {
-    margin-top: 12px !important;
-    color: rgba(255, 255, 255, 0.68);
-    max-width: 38ch;
-}
-
-.capList {
-    list-style: none;
-    margin: 32px 0 0;
-    padding: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.capItem {
-    padding: 20px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    display: grid;
-    gap: 4px;
-    transition: padding-left 0.3s var(--ease);
-}
-
-.capItem:hover {
-    padding-left: 8px;
-}
-
-.capTitle {
-    font-weight: 600;
+.servicesIntro {
+    color: rgba(255, 255, 255, 0.7);
     font-size: 17px;
 }
 
-.capDetail {
-    color: rgba(255, 255, 255, 0.68);
-    font-size: 16px;
+.segmentedDark {
+    background: rgba(255, 255, 255, 0.08);
 }
 
-.capClients {
-    font-size: 14px;
-    color: var(--signal-bright);
-    margin-top: 4px !important;
+.segmentedDark .segment {
+    color: rgba(255, 255, 255, 0.7);
 }
 
-@media (max-width: 820px) {
-    .capGrid {
-        grid-template-columns: 1fr;
+.segmentedDark .segment[aria-selected="true"] {
+    color: var(--ink-deep);
+}
+
+.capCards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Five services: two large on top, three below. */
+.capCards > li {
+    grid-column: span 2;
+}
+
+.capCards > li:nth-child(-n + 2) {
+    grid-column: span 3;
+}
+
+@media (max-width: 900px) {
+    .capCards > li,
+    .capCards > li:nth-child(-n + 2) {
+        grid-column: span 3;
     }
+}
+
+@media (max-width: 600px) {
+    .capCards > li,
+    .capCards > li:nth-child(-n + 2) {
+        grid-column: span 6;
+    }
+}
+
+.capCard {
+    --tone: #9fb4dd;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 26px 24px 24px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.capCardMarketing {
+    --tone: var(--signal-bright);
+}
+
+.capCard:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 55%, transparent);
+}
+
+.capIcon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+    color: var(--tone);
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 30%, transparent);
+}
+
+.page .capCardTitle {
+    font-family: var(--body);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+.capCardDetail {
+    color: rgba(255, 255, 255, 0.66);
+    font-size: 15.5px;
+    flex: 1;
+}
+
+.capChips {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.capChips li {
+    font-size: 12.5px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.07);
 }
 
 /* ---------- Process (a real sequence, so it is numbered) ---------- */

@@ -7,7 +7,8 @@ import { useLeadModal } from "@/context/LeadModalContext";
 import Intro from "./Intro";
 import LogoTicker from "./LogoTicker";
 import WorkGrid from "./WorkGrid";
-import { CAPABILITIES, PROCESS, TEAM, type Discipline } from "./data";
+import Services from "./Services";
+import { PROCESS, TEAM } from "./data";
 import s from "./portfolio.module.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -28,7 +29,7 @@ export default function PortfolioLanding() {
                     <Hero ready={ready} />
                     <LogoTicker />
                     <WorkGrid />
-                    <Capabilities />
+                    <Services />
                     <Process />
                     <Team />
                     <Fit />
@@ -147,54 +148,6 @@ function Hero({ ready }: { ready: boolean }) {
                     </div>
                 </motion.div>
             </motion.div>
-        </section>
-    );
-}
-
-function Capabilities() {
-    const columns: { key: Discipline; title: string }[] = [
-        { key: "desarrollo", title: "Desarrollo" },
-        { key: "marketing", title: "Marketing" },
-    ];
-
-    return (
-        <section id="servicios" className={`${s.section} ${s.sectionDark}`} aria-labelledby="servicios-title">
-            <div className={s.wrap}>
-                <div className={s.sectionHead}>
-                    <h2 id="servicios-title" className={s.sectionTitle}>
-                        Dos oficios, un mismo equipo
-                    </h2>
-                    <p className={s.sectionLede}>
-                        Una agencia te vende visibilidad. Nosotros te instalamos el sistema que convierte esa visibilidad
-                        en ventas, y lo operamos contigo.
-                    </p>
-                </div>
-
-                <div className={s.capGrid}>
-                    {columns.map(({ key, title }, col) => (
-                        <motion.div
-                            key={key}
-                            className={s.capColumn}
-                            initial={{ opacity: 0, y: 24 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.25 }}
-                            transition={{ duration: 0.7, ease: EASE, delay: col * 0.12 }}
-                        >
-                            <h3>{title}</h3>
-                            <p className={s.capIntro}>{CAPABILITIES[key].intro}</p>
-                            <ul className={s.capList}>
-                                {CAPABILITIES[key].items.map((item) => (
-                                    <li key={item.title} className={s.capItem}>
-                                        <span className={s.capTitle}>{item.title}</span>
-                                        <span className={s.capDetail}>{item.detail}</span>
-                                        <p className={s.capClients}>Para {joinNames(item.clients)}</p>
-                                    </li>
-                                ))}
-                            </ul>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
         </section>
     );
 }
@@ -350,9 +303,4 @@ function Footer() {
             </div>
         </footer>
     );
-}
-
-function joinNames(names: string[]) {
-    if (names.length < 2) return names[0] ?? "";
-    return `${names.slice(0, -1).join(", ")} y ${names[names.length - 1]}`;
 }

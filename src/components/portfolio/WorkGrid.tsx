@@ -14,6 +14,16 @@ const FILTERS: { value: Filter; label: string }[] = [
     { value: "marketing", label: "Marketing" },
 ];
 
+/** Bento spans (out of 12 columns) for the full list; filtered views use an even grid. */
+const BENTO: Record<string, { span: number; wide?: boolean }> = {
+    "claudia-uribe": { span: 7 },
+    lumia: { span: 5 },
+    "one-star": { span: 4 },
+    "cafe-quindio": { span: 4 },
+    eficacia: { span: 4 },
+    asygnuz: { span: 12, wide: true },
+};
+
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function WorkGrid() {
@@ -36,7 +46,7 @@ export default function WorkGrid() {
                             Lo que hemos construido
                         </h2>
                         <p className={s.sectionLede} style={{ marginTop: 16 }}>
-                            Seis marcas, cada una con software, marketing o las dos cosas hechas por el mismo equipo.
+                            Seis marcas. En cada una, software, marketing o las dos cosas, hechas por el mismo equipo.
                         </p>
                     </div>
                     <div role="group" aria-label="Filtrar clientes por tipo de trabajo" className={s.segmented}>
@@ -64,11 +74,20 @@ export default function WorkGrid() {
                     </div>
                 </div>
 
-                <motion.ul className={s.cards} layout>
+                <motion.ul className={s.bento} layout>
                     <AnimatePresence initial={false} mode="popLayout">
-                        {visible.map((client, i) => (
-                            <WorkCard key={client.slug} client={client} index={i} />
-                        ))}
+                        {visible.map((client, i) => {
+                            const layout = filter === "todo" ? BENTO[client.slug] : { span: 4 };
+                            return (
+                                <WorkCard
+                                    key={client.slug}
+                                    client={client}
+                                    index={i}
+                                    span={layout.span}
+                                    wide={Boolean(layout.wide)}
+                                />
+                            );
+                        })}
                     </AnimatePresence>
                 </motion.ul>
             </div>
@@ -76,19 +95,23 @@ export default function WorkGrid() {
     );
 }
 
-function WorkCard({ client, index }: { client: Client; index: number }) {
+function WorkCard({ client, index, span, wide }: { client: Client; index: number; span: number; wide: boolean }) {
     return (
         <motion.li
             layout
-            className={s.card}
-            initial={{ opacity: 0, y: 24 }}
+            className={`${s.card} ${wide ? s.cardWide : ""}`}
+            style={{ "--span": span, "--accent": client.accent } as React.CSSProperties}
+            initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.15 }}
             exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.55, ease: EASE, delay: (index % 3) * 0.08 }}
+            transition={{ duration: 0.6, ease: EASE, delay: (index % 3) * 0.08 }}
         >
             <article aria-labelledby={`card-${client.slug}`} className={s.cardInner}>
-                <div className={s.cardBrand} style={{ background: client.tint }}>
+                <div className={s.cardBrand}>
+                    <span className={s.cardCount}>
+                        {client.built.length} {client.built.length === 1 ? "entrega" : "entregas"}
+                    </span>
                     <BrandMark client={client} />
                 </div>
                 <div className={s.cardBody}>
@@ -132,7 +155,7 @@ function BrandMark({ client }: { client: Client }) {
             width={client.logo.width}
             height={client.logo.height}
             className={s.brandLogo}
-            sizes="(max-width: 640px) 60vw, 240px"
+            sizes="(max-width: 640px) 60vw, 320px"
         />
     );
 }
