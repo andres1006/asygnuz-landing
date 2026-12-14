@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: "Asygnuz | Infraestructura de Growth Engineering",
+  title: "Asygnuz | Software y marketing en la misma casa",
   description:
-    "Integramos Desarrollo de Software, Agentes de Inteligencia Artificial y Performance Marketing para crear sistemas de ventas inquebrantables. Para empresas B2B que hablan en serio.",
+    "Construimos apps, tiendas virtuales, POS y sistemas de gestión, y los llenamos de clientes con contenido y pauta. Trabajo para Claudia Uribe, Lumia Odontología, One Star, Café Quindío y Eficacia.",
   keywords: [
     "Growth Engineering B2B",
     "Desarrollo de software y growth",
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     "CRM",
   ],
   openGraph: {
-    title: "Asygnuz | Growth Engineering",
+    title: "Asygnuz | Software y marketing en la misma casa",
     description:
-      "No somos una agencia. Somos tu infraestructura de Growth Engineering.",
+      "Apps, tiendas, sistemas de gestión, contenido y pauta. Un solo equipo responde por todo.",
     type: "website",
   },
 };
