@@ -8,6 +8,7 @@ import Intro from "./Intro";
 import LogoTicker from "./LogoTicker";
 import WorkGrid from "./WorkGrid";
 import Services from "./Services";
+import AISection from "./AISection";
 import { PROCESS, TEAM } from "./data";
 import s from "./portfolio.module.css";
 
@@ -28,6 +29,7 @@ export default function PortfolioLanding() {
                 <main id="contenido">
                     <Hero ready={ready} />
                     <LogoTicker />
+                    <AISection />
                     <WorkGrid />
                     <Services />
                     <Process />
@@ -66,6 +68,9 @@ function SiteNav({ ready }: { ready: boolean }) {
                         <a href="#trabajo">Trabajo</a>
                     </li>
                     <li>
+                        <a href="#ia">IA</a>
+                    </li>
+                    <li>
                         <a href="#servicios">Servicios</a>
                     </li>
                     <li>
@@ -89,7 +94,7 @@ function SiteNav({ ready }: { ready: boolean }) {
 function Hero({ ready }: { ready: boolean }) {
     const { openModal } = useLeadModal();
     const ref = useRef<HTMLElement>(null);
-    const lines = ["Software y marketing,", "construidos en", "la misma casa."];
+    const lines = ["Software y marketing", "impulsados por IA,", "a otra velocidad."];
 
     const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
     const markY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
@@ -135,8 +140,9 @@ function Hero({ ready }: { ready: boolean }) {
                     transition={{ duration: 0.8, delay: 0.7, ease: EASE }}
                 >
                     <p className={s.heroLede}>
-                        Somos Asygnuz. Construimos apps, tiendas y sistemas de gestión, y los llenamos de clientes con
-                        contenido y pauta. Un solo equipo responde por las dos cosas.
+                        Somos Asygnuz, un equipo que trabaja con agentes de IA en cada paso. Construimos apps, tiendas y
+                        sistemas de gestión, y los llenamos de clientes con contenido y pauta, mucho más rápido que una
+                        agencia tradicional.
                     </p>
                     <div className={s.heroActions}>
                         <button type="button" className={s.btnPrimary} onClick={openModal}>
@@ -250,7 +256,7 @@ function Fit() {
                         <ul className={s.fitList}>
                             <li>Tu negocio ya vende y quieres que venda de forma ordenada y medible.</li>
                             <li>Necesitas software propio y también clientes que lo usen.</li>
-                            <li>Prefieres un equipo que responda por el resultado completo.</li>
+                            <li>Quieres moverte más rápido que tu competencia, con un equipo que responda por el resultado completo.</li>
                         </ul>
                     </div>
                     <div className={s.fitCard}>

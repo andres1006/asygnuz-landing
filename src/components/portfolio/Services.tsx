@@ -126,7 +126,7 @@ function SystemFlow() {
             <figcaption className={s.flowCaption}>
                 <span className={s.legendMarketing}>Marketing</span>
                 <span className={s.legendDev}>Desarrollo</span>
-                <span>Un mismo equipo opera todo el recorrido, de la primera pieza al informe del mes.</span>
+                <span>Un mismo equipo, apoyado en IA, opera todo el recorrido: de la primera pieza al informe del mes.</span>
             </figcaption>
         </figure>
     );

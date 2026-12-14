@@ -221,11 +221,11 @@ export const PROCESS = [
     },
     {
         title: "Propuesta",
-        detail: "Te enviamos una propuesta interactiva con alcance, tiempos e inversión. Sin letra pequeña.",
+        detail: "En pocos días recibes una propuesta interactiva con alcance, tiempos e inversión. Sin letra pequeña.",
     },
     {
         title: "Construcción",
-        detail: "Desarrollamos el software y la línea de contenido en ciclos cortos, con entregas que puedes revisar.",
+        detail: "Desarrollamos con agentes de IA en ciclos cortos. Ves avances en días y revisas cada entrega.",
     },
     {
         title: "Operación",
