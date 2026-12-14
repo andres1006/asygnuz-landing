@@ -10,6 +10,8 @@ export type ClientLogo = {
 
 export type Client = {
     slug: string;
+    /** Background of the card's brand panel, chosen so each logo keeps its original colors. */
+    tint: string;
     name: string;
     sector: string;
     disciplines: Discipline[];
@@ -26,6 +28,7 @@ export const DISCIPLINE_LABEL: Record<Discipline, string> = {
 export const CLIENTS: Client[] = [
     {
         slug: "claudia-uribe",
+        tint: "#1a2f57",
         name: "Claudia Uribe",
         sector: "Educación financiera",
         disciplines: ["desarrollo", "marketing"],
@@ -40,6 +43,7 @@ export const CLIENTS: Client[] = [
     },
     {
         slug: "lumia",
+        tint: "#0f2044",
         name: "Lumia Odontología",
         sector: "Salud dental",
         disciplines: ["desarrollo", "marketing"],
@@ -56,6 +60,7 @@ export const CLIENTS: Client[] = [
     },
     {
         slug: "one-star",
+        tint: "#e0e0e0",
         name: "One Star",
         sector: "Calzado y moda urbana",
         disciplines: ["desarrollo", "marketing"],
@@ -70,6 +75,7 @@ export const CLIENTS: Client[] = [
     },
     {
         slug: "cafe-quindio",
+        tint: "#eaf7f6",
         name: "Café Quindío",
         sector: "Café y consumo masivo",
         disciplines: ["desarrollo"],
@@ -79,9 +85,11 @@ export const CLIENTS: Client[] = [
             "Sistema POS para las ventas en tienda",
             "App de seguimiento de mercaderistas en ruta",
         ],
+        logo: { src: "/clientes/cafe-quindio.png", width: 558, height: 120, surface: "light" },
     },
     {
         slug: "eficacia",
+        tint: "#ffffff",
         name: "Eficacia",
         sector: "Gestión empresarial",
         disciplines: ["desarrollo"],
@@ -91,9 +99,11 @@ export const CLIENTS: Client[] = [
             "Consultoría de procesos",
             "Desarrollo del SGI 4.0, su Sistema de Gestión Integral",
         ],
+        logo: { src: "/clientes/eficacia.svg", width: 177, height: 44, surface: "light" },
     },
     {
         slug: "asygnuz",
+        tint: "#f3f5f9",
         name: "Asygnuz",
         sector: "Nuestra propia casa",
         disciplines: ["desarrollo", "marketing"],
@@ -104,6 +114,7 @@ export const CLIENTS: Client[] = [
             "Sistema de edición de video con IA",
             "Contenido de marca propio",
         ],
+        logo: { src: "/logos/AsygnuzLogo1-010.png", width: 2487, height: 839, surface: "light" },
     },
 ];
 
